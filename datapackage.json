@@ -1,7 +1,7 @@
 {
   "name": "us-patents",
   "title": "US Patent Applications and Grants Since 1790",
-  "description": "The US granted 3 patents in 1790 and 371,000 in the year to September 2026, 59% of them to inventors living abroad. US patent applications and grants every year, by type (utility, design, plant), with the share going to residents of other countries.",
+  "description": "The US granted 3 patents in 1790 and 371,000 in the year to September 2026, 59% of them to inventors living abroad. Patents granted every year since 1790 and applications since 1840, by type (utility, design, plant), with the share going to residents of other countries.",
   "keywords": [
     "us patents by year",
     "patents granted per year",
@@ -100,12 +100,12 @@
           {
             "name": "grants",
             "type": "integer",
-            "description": "Patents granted: utility, design and plant patents. Fiscal years also include reissues, about 0.1% to 0.5% of the total."
+            "description": "Patents granted: utility, design and plant patents. Fiscal years also include reissues, about 0.1% to 0.4% of the total."
           },
           {
             "name": "foreign_grants",
             "type": "integer",
-            "description": "Of those, patents whose first-named inventor lived outside the US. Blank before 1837, in 1975 and 2020 (calendar) and before 2018 (fiscal)."
+            "description": "Of those, patents whose first-named inventor lived outside the US. Counted from 1837 (calendar) and 2018 (fiscal). Blank in calendar 1975 and 2020 because the printed figures, 36,271 and 223,727, can't be right: the first is more than was possible and the second contradicts the office's other table. 1963 to 1965 seem to leave out design and plant patents, so are slightly low."
           },
           {
             "name": "foreign_share",
@@ -169,7 +169,7 @@
           {
             "name": "foreign_resident_grants",
             "type": "integer",
-            "description": "Patents of all three types granted to residents of other countries. Blank before 1836, and in 1975 and 2020, where the printed figure cannot be right (see note)."
+            "description": "Patents of all three types granted to residents of other countries. Blank before 1836, and in 1975 and 2020, where the printed figure cannot be right (see note). 1963 to 1965 seem to count utility patents only."
           },
           {
             "name": "note",
@@ -216,6 +216,11 @@
             "description": "Applications for design patents."
           },
           {
+            "name": "continued_design_applications",
+            "type": "integer",
+            "description": "Requests to carry on with an earlier design application instead of filing a new one (from 2019). The office calls them continued prosecution applications. Not part of design_applications."
+          },
+          {
             "name": "plant_applications",
             "type": "integer",
             "description": "Applications for plant patents."
@@ -228,7 +233,7 @@
           {
             "name": "total_applications",
             "type": "integer",
-            "description": "All applications, as printed. Can differ from the sum of the types by up to 0.4%, as the office updates them at different times. Provisional applications are not included."
+            "description": "All applications, as printed. Equals the four types up to 2019, and the four types plus continued design applications from 2020 to 2024. In 2025 it is 193 more than the four types and in 2026 268 fewer, which the source does not explain. Provisional applications are not included."
           },
           {
             "name": "foreign_applications",
@@ -269,7 +274,7 @@
           {
             "name": "total_grants",
             "type": "integer",
-            "description": "All patents granted, including reissues."
+            "description": "All patents granted, including reissues. The office revises recent years as patents are withdrawn: fiscal 2022 went from 361,435 to 353,107."
           },
           {
             "name": "foreign_grants",
@@ -280,6 +285,11 @@
             "name": "foreign_share_of_grants",
             "type": "number",
             "description": "foreign_grants as a percentage of total_grants. Calculated by DataHub."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "What is unusual about the year's figures, where anything is."
           }
         ]
       }
@@ -808,9 +818,9 @@
             "data": {
               "values": [
                 {
-                  "yr": 1963,
-                  "v": 17.4,
-                  "t": "1963: 17%"
+                  "yr": 1966,
+                  "v": 19.5,
+                  "t": "1966: 20%"
                 }
               ]
             },

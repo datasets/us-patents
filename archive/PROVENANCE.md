@@ -24,10 +24,14 @@ https://www.uspto.gov/terms-use-uspto-websites (read 23 December 2026): "Pursuan
 
 - h_counts, foreign residents 1975: 36,271. us_stat gives 25,285 foreign utility patents that year, and only 4,432 design and plant patents were granted in all, so the most it could be is 29,717. Probably 26,271, but not confirmed. Blank.
 - h_counts, foreign residents 2020: 223,727 (57.6%). us_stat gives 187,474 foreign utility patents and a 53% foreign share of all patents; fiscal 2020 was 52.8%. The printed figure would need 36,253 of the 36,275 design and plant patents to be foreign. Blank.
+- h_counts, foreign residents 1963 to 1965: 8,505, 8,966 and 12,525. The note says they include designs and plants, but they equal us_stat's foreign utility patents alone (8,505, 8,965, 12,526). us_stat prints an 18%, 18% and 19% foreign share of all patents; the h_counts figures give 17.4%, 17.9% and 18.9%. Published as printed, with a note. Years before 1963 have no second table to check against.
 - us_stat, foreign utility applications 2019: 321,449 with 285,113 from the US, against a total of 621,453. Blank.
 - us_stat, foreign utility applications 2013: printed "283.781"; read as 283,781, which adds to the total.
 - The two calendar tables differ in 2020: plant applications 976 (h_counts) and 1,171 (us_stat); utility grants 352,066 and 352,049. Every other shared figure from 1963 matches. Each file keeps its own source's figure.
-- Workload Tables, fiscal 2024 and 2025: Table 1 and the multi-year Tables 2 and 6 were not updated together (utility grants 2024: 327,767 and 326,189; utility applications 2025: 611,446 and 611,540). We use Tables 2 and 6 throughout.
+- Workload Tables, fiscal 2024 and 2025: Table 1 and the multi-year Tables 2 and 6 were not updated together (utility grants 2024: 327,767 and 326,189; utility applications 2025: 611,446 and 611,540). We use Tables 2 and 6, except for 2019 applications.
+- Workload Tables, Table 2, fiscal 2019: utility 621,272 and total 669,098 count the 1,159 plant and 1,096 reissue applications twice. Table 1 in the FY2022 and FY2023 editions gives 619,017 and 666,843, lower by exactly 2,255. We use Table 1.
+- Workload Tables, Table 2, total applications: equals the four types up to 2019; the four types plus continued prosecution applications (CPA) from 2020 to 2024 (1,334, 1,055, 1,092, 976, 1,256). In 2025 it is 193 above the four types and in 2026 268 below, not explained by the source.
+- Grants are revised after publication as patents are withdrawn: fiscal 2022 was 361,435 in the FY2022 edition and 353,107 from FY2023 on.
 - Workload Tables hold hidden rows and columns with older years. We do not use them.
 
 ## Notes behind the README

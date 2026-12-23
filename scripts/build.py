@@ -102,6 +102,10 @@ def calendar_years():
             note = "599 of these were granted before the Patent Act of 4 July 1836; utility count includes design patents"
         elif 1837 <= y <= 1842:
             note = "Utility count includes design patents"
+        elif 1963 <= y <= 1965:
+            # equal, to within 1, to the foreign utility patents alone in us_stat.htm
+            assert abs(foreign - num(table_rows("us_stat.htm")[1][y][10])) <= 1, y
+            note = "Grants to foreign residents appear to count utility patents only, so they are slightly too low"
         assert foreign is None or foreign < total, y
         out.append(dict(year=y, utility_applications=ua, design_applications=da, plant_applications=pa,
                         utility_grants=ug, design_grants=dg, plant_grants=pg, total_grants=total,
@@ -143,6 +147,33 @@ def fy(v):
     return int(m[1]) if m else None
 
 
+def fix_2019(d, rows):
+    """Table 2's utility figure for 2019 counts plant and reissue applications that also have their own columns.
+    Table 1 (summary), in the two editions that show 2019, has it without them."""
+    col = [fy(v) for v in next(r for r in rows if str(r[0]).startswith("Patent Examining"))].index(2019)
+    utility = next(r for r in rows if re.match(r"Utility\d", str(r[0])))[col]
+    total = next(r for r in rows if str(r[0]).startswith("Applications Filed, Total"))[col]
+    others = d["plant_applications"] + d["reissue_applications"]
+    assert d["utility_applications"] - utility == d["total_applications"] - total == others, (utility, total)
+    assert utility + others + d["design_applications"] == total
+    d.update(utility_applications=utility, total_applications=total,
+             note="Utility and total applications from the office's Table 1; its Table 2 counts 2,255 plant and reissue applications twice")
+
+
+def check_total(r):
+    """2020 to 2024: total = types + continued design applications. Other years: total = types, but for the
+    latest two (2025 +193, 2026 -268), whose parts the office has not updated together."""
+    gap = r["total_applications"] - sum(r[c] for c in ("utility_applications", "design_applications",
+                                                      "plant_applications", "reissue_applications"))
+    if r["year"] < 2020:
+        assert gap == 0, r
+    elif gap != r["continued_design_applications"]:
+        assert r["year"] >= 2025 and abs(gap) <= 0.002 * r["total_applications"], r
+        r["note"] = f"Total applications are {abs(gap)} {'more' if gap > 0 else 'fewer'} than the four types add up to; the source does not say why"
+    grants = sum(r[c] for c in ("utility_grants", "design_grants", "plant_grants", "reissue_grants"))
+    assert abs(grants - r["total_grants"]) <= 1, r
+
+
 def fiscal_years():
     years, prelim = {}, None
     books = sorted(ARCHIVE.glob("USPTOFY*WorkloadTables.xlsx"), key=lambda p: int(BOOK.search(p.name)[1]))
@@ -153,7 +184,7 @@ def fiscal_years():
         # Table 2: applications by type; Table 6: patents issued
         for n, head, cols in [
             (2, ["Utility", "Serialized", "RCE", "Design", "CPA", "Plant", "Reissue", "Total"],
-             ["utility_applications", "of_which_new_filings", "of_which_continued_examination", "design_applications", None,
+             ["utility_applications", "of_which_new_filings", "of_which_continued_examination", "design_applications", "continued_design_applications",
               "plant_applications", "reissue_applications", "total_applications"]),
             (6, ["Utility", "Design", "Plant", "Reissue", "Total"],
              ["utility_grants", "design_grants", "plant_grants", "reissue_grants", "total_grants"])]:
@@ -167,11 +198,9 @@ def fiscal_years():
                 if fy(r[0]) in seen and isinstance(r[1], int):
                     d = years.setdefault(fy(r[0]), {"year": fy(r[0])})
                     vals = dict(zip(cols, r[1:]))
-                    # Parts and total are updated at different times, so they can miss by a little (0.4% at most)
-                    parts = [v or 0 for c, v in vals.items() if c and not c.startswith(("of_which", "total"))]
-                    total = next(v for c, v in vals.items() if c and c.startswith("total"))
-                    assert abs(sum(parts) - total) <= 0.004 * total, (path.name, r)
-                    d.update({c: v for c, v in vals.items() if c})
+                    d.update(vals)
+        if edition in (2022, 2023):
+            summary = sheet(book, 1)
         # Tables 9 and 10: applications by, and patents issued to, residents of other countries
         t9, t10 = sheet(book, 9), sheet(book, 10)
         assert "FOREIGN COUNTRIES" in str(t9[1][0]) + str(t9[2][0]) + str(t10[2][0]) + str(t10[1][0])
@@ -187,9 +216,12 @@ def fiscal_years():
                     years[y][col] = sum(vals)
         text = " ".join(str(v) for r in sheet(book, 2)[:8] for v in r if v)
         prelim = edition if f"Preliminary for FY {edition}" in text else None
+    fix_2019(years[2019], summary)  # after the loop: later editions repeat the double count
     out = [years[y] for y in sorted(years)]
+    assert out[17]["utility_applications"] == 619017 and out[17]["total_applications"] == 666843
     assert [r["year"] for r in out] == list(range(2002, out[-1]["year"] + 1)) and out[-1]["year"] >= 2026
     for r in out:
+        check_total(r)
         r["foreign_share_of_grants"] = pct(r.get("foreign_grants"), r["total_grants"])
         r["applications_status"] = "Preliminary" if r["year"] == prelim else "Final"
         assert (r.get("foreign_grants") is not None) == (r["year"] >= 2018), r
@@ -221,9 +253,9 @@ def main():
     write("utility-patents-by-origin.csv", org, list(org[0]))
     write("patents-by-fiscal-year.csv", fis, [
         "year", "utility_applications", "of_which_new_filings", "of_which_continued_examination", "design_applications",
-        "plant_applications", "reissue_applications", "total_applications", "foreign_applications", "applications_status",
+        "continued_design_applications", "plant_applications", "reissue_applications", "total_applications", "foreign_applications", "applications_status",
         "utility_grants", "design_grants", "plant_grants", "reissue_grants", "total_grants", "foreign_grants",
-        "foreign_share_of_grants"])
+        "foreign_share_of_grants", "note"])
     print(f"calendar {len(cal)} years, origin {len(org)}, fiscal {len(fis)} ({fis[0]['year']}-{fis[-1]['year']})")
 
 

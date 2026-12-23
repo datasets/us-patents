@@ -1,11 +1,11 @@
-The US granted 3 patents in 1790 and 371,000 in the year to September 2026. The number of US patent applications and grants is here for every year, by type of patent, with the share going to residents of other countries.
+The US granted 3 patents in 1790 and 371,000 in the year to September 2026. This is every year's US patents by type, with applications since 1840 and the share going to residents of other countries.
 
 ## What stands out
 
-- **59% of US patents now go to inventors living abroad**, the highest share in the data. They passed half in 2008 and have stayed above it since. In 1963 their share was 17%.
+- **59% of US patents went to inventors living abroad in the year to September 2026**, the highest share in the data. It passed half in 2008 and has stayed above it. In 1966 it was 20%.
 - **The record is 399,000 patents, in the year to September 2020.** By 2023 the total had fallen to 346,000.
 - **After 1932 it took 30 years to set a new record.** The US granted 56,000 patents in 1932 and 22,000 in 1947, the fewest since 1898. Applications were above their 1932 level by then, nearly four for every patent granted.
-- **Grants fell by a quarter in 1979**, to 52,000. The economist Zvi Griliches [put it down](https://www.brookings.edu/articles/patents-recent-trends-and-puzzles) to the patent office lacking the money to print approved patents. Applications hardly changed.
+- **Grants fell by a quarter in 1979**, to 52,000. Economist Zvi Griliches [put it down](https://www.brookings.edu/articles/patents-recent-trends-and-puzzles) to the patent office lacking the money to print approved patents. Applications hardly changed.
 
 ## Data
 
@@ -16,12 +16,14 @@ The US granted 3 patents in 1790 and 371,000 in the year to September 2026. The 
 
 ## Caveats
 
-- Calendar years stop at 2020, when the office stopped updating that table. Fiscal years run from October to September, so the two overlap but do not match.
-- Application counts start in 1840 for utility patents, 1880 for design patents and 1930 for plant patents. Earlier years are blank, not zero.
+- Calendar years stop at 2020. Fiscal years run from October to September, so the two overlap but do not match.
+- Application counts start in 1840 for utility patents, 1880 for design patents and 1930 for plant patents. Earlier years are blank.
 - From 1836 to 1842 utility patents include design patents.
-- Applications count requests to re-examine a rejected application as well as new filings: 157,000 of the 634,000 utility applications in fiscal 2026. That year's application figures are preliminary.
+- Applications include requests to re-examine a rejected one: 157,000 of 634,000 utility applications in fiscal 2026, a preliminary count.
+- Recent grants get revised: fiscal 2022 went from 361,000 to 353,000.
 - A patent counts as foreign by where its first-named inventor lives, not by who owns it.
-- Three printed figures are impossible or contradict the office's other table, so they are blank and explained in the `note` column: foreign grants in 1975 and 2020, and foreign applications in 2019.
+- Three printed figures can't be right, so they are blank, with a `note`: foreign grants in 1975 and 2020, and foreign applications in 2019.
+- Foreign grants for 1963 to 1965 seem to leave out design and plant patents, so they are slightly low. Earlier years can't be checked.
 
 ## Source and licence
 
@@ -31,4 +33,4 @@ Work of the US government, [in the public domain in the US](https://www.uspto.go
 
 ## Upkeep
 
-Updated annually. The office publishes each fiscal year's tables in the months after it ends; a job checks every month and adds them. The calendar-year files are finished and will not change.
+Updated annually. The office publishes each fiscal year's tables in the months after it ends; a job checks every month and adds them. The calendar-year files are finished.

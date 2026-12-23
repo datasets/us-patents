@@ -1,0 +1,955 @@
+{
+  "name": "us-patents",
+  "title": "US Patent Applications and Grants Since 1790",
+  "description": "The US granted 3 patents in 1790 and 371,000 in the year to September 2026, 59% of them to inventors living abroad. US patent applications and grants every year, by type (utility, design, plant), with the share going to residents of other countries.",
+  "keywords": [
+    "us patents by year",
+    "patents granted per year",
+    "patent applications by year",
+    "uspto patent statistics",
+    "number of patents since 1790",
+    "foreign share of us patents",
+    "design patents",
+    "innovation history"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: work of the US federal government. The patent office asks to be credited: \"Source: United States Patent and Trademark Office, www.uspto.gov\".",
+      "path": "https://www.uspto.gov/terms-use-uspto-websites"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Patent and Trademark Office, Workload Tables (tables 2, 6, 9 and 10), fiscal years 2022 to 2026",
+      "path": "https://www.uspto.gov/about-us/performance-and-planning/uspto-annual-reports"
+    },
+    {
+      "title": "US Patent and Trademark Office, U.S. Patent Activity, Calendar Years 1790 to the Present (removed from uspto.gov in 2026; Internet Archive copy of 15 February 2026)",
+      "path": "https://web.archive.org/web/20260215180753/https://www.uspto.gov/web/offices/ac/ido/oeip/taf/h_counts.htm"
+    },
+    {
+      "title": "US Patent and Trademark Office, U.S. Patent Statistics Chart, Calendar Years 1963 - 2020 (removed from uspto.gov in 2026; Internet Archive copy of 28 April 2026)",
+      "path": "https://web.archive.org/web/20260428003952/https://www.uspto.gov/web/offices/ac/ido/oeip/taf/us_stat.htm"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 500,
+    "gate": {
+      "resources": {
+        "grants-and-foreign-share": {
+          "key": [
+            "year",
+            "year_type"
+          ],
+          "maxKeyLoss": 0,
+          "minRows": 256
+        },
+        "patents-by-calendar-year": {
+          "key": "year",
+          "maxKeyLoss": 0,
+          "minRows": 231
+        },
+        "utility-patents-by-origin": {
+          "key": "year",
+          "maxKeyLoss": 0,
+          "minRows": 58
+        },
+        "patents-by-fiscal-year": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 25
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "grants-and-foreign-share",
+      "path": "data/grants-and-foreign-share.csv",
+      "title": "US patents granted each year since 1790, and the share going to residents of other countries",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "year_type"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year or fiscal year, as year_type says."
+          },
+          {
+            "name": "year_type",
+            "type": "string",
+            "description": "Calendar year (January to December, 1790 to 2020) or Fiscal year (1 October to 30 September, from 2002). The two overlap and should not be added together.",
+            "constraints": {
+              "enum": [
+                "Calendar year",
+                "Fiscal year"
+              ]
+            }
+          },
+          {
+            "name": "grants",
+            "type": "integer",
+            "description": "Patents granted: utility, design and plant patents. Fiscal years also include reissues, about 0.1% to 0.5% of the total."
+          },
+          {
+            "name": "foreign_grants",
+            "type": "integer",
+            "description": "Of those, patents whose first-named inventor lived outside the US. Blank before 1837, in 1975 and 2020 (calendar) and before 2018 (fiscal)."
+          },
+          {
+            "name": "foreign_share",
+            "type": "number",
+            "description": "foreign_grants as a percentage of grants. Calculated by DataHub."
+          }
+        ]
+      }
+    },
+    {
+      "name": "patents-by-calendar-year",
+      "path": "data/patents-by-calendar-year.csv",
+      "title": "US patent applications and grants by type, calendar years 1790 to 2020",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year (January to December)."
+          },
+          {
+            "name": "utility_applications",
+            "type": "integer",
+            "description": "Applications for utility patents (patents for inventions). Blank before 1840."
+          },
+          {
+            "name": "design_applications",
+            "type": "integer",
+            "description": "Applications for design patents (the look of a product). Blank before 1880."
+          },
+          {
+            "name": "plant_applications",
+            "type": "integer",
+            "description": "Applications for plant patents (new plant varieties). Blank before 1930."
+          },
+          {
+            "name": "utility_grants",
+            "type": "integer",
+            "description": "Utility patents granted. Includes design patents from 1836 to 1842."
+          },
+          {
+            "name": "design_grants",
+            "type": "integer",
+            "description": "Design patents granted. Blank before 1843."
+          },
+          {
+            "name": "plant_grants",
+            "type": "integer",
+            "description": "Plant patents granted. Blank before 1931, when the first was granted."
+          },
+          {
+            "name": "total_grants",
+            "type": "integer",
+            "description": "Utility, design and plant patents granted, added up by DataHub. Reissues are not included."
+          },
+          {
+            "name": "foreign_resident_grants",
+            "type": "integer",
+            "description": "Patents of all three types granted to residents of other countries. Blank before 1836, and in 1975 and 2020, where the printed figure cannot be right (see note)."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "What is unusual about the year's figures, where anything is."
+          }
+        ]
+      }
+    },
+    {
+      "name": "patents-by-fiscal-year",
+      "path": "data/patents-by-fiscal-year.csv",
+      "title": "US patent applications and grants by type, fiscal years since 2002",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Fiscal year, named for the year it ends in: fiscal 2026 ran from 1 October 2025 to 30 September 2026."
+          },
+          {
+            "name": "utility_applications",
+            "type": "integer",
+            "description": "Applications for utility patents, including requests for continued examination."
+          },
+          {
+            "name": "of_which_new_filings",
+            "type": "integer",
+            "description": "Newly filed applications given a serial number (from 2019). Includes the few plant and reissue filings."
+          },
+          {
+            "name": "of_which_continued_examination",
+            "type": "integer",
+            "description": "Requests to reopen an application after a final decision (from 2019). Includes the few plant and reissue requests."
+          },
+          {
+            "name": "design_applications",
+            "type": "integer",
+            "description": "Applications for design patents."
+          },
+          {
+            "name": "plant_applications",
+            "type": "integer",
+            "description": "Applications for plant patents."
+          },
+          {
+            "name": "reissue_applications",
+            "type": "integer",
+            "description": "Applications to reissue a patent with a mistake corrected."
+          },
+          {
+            "name": "total_applications",
+            "type": "integer",
+            "description": "All applications, as printed. Can differ from the sum of the types by up to 0.4%, as the office updates them at different times. Provisional applications are not included."
+          },
+          {
+            "name": "foreign_applications",
+            "type": "integer",
+            "description": "Of all applications, those from residents of other countries (from 2018)."
+          },
+          {
+            "name": "applications_status",
+            "type": "string",
+            "description": "Preliminary for the latest year's applications, which the office finalises a year later; otherwise Final.",
+            "constraints": {
+              "enum": [
+                "Final",
+                "Preliminary"
+              ]
+            }
+          },
+          {
+            "name": "utility_grants",
+            "type": "integer",
+            "description": "Utility patents granted."
+          },
+          {
+            "name": "design_grants",
+            "type": "integer",
+            "description": "Design patents granted."
+          },
+          {
+            "name": "plant_grants",
+            "type": "integer",
+            "description": "Plant patents granted."
+          },
+          {
+            "name": "reissue_grants",
+            "type": "integer",
+            "description": "Patents reissued with a mistake corrected."
+          },
+          {
+            "name": "total_grants",
+            "type": "integer",
+            "description": "All patents granted, including reissues."
+          },
+          {
+            "name": "foreign_grants",
+            "type": "integer",
+            "description": "Patents of all types granted to residents of other countries (from 2018)."
+          },
+          {
+            "name": "foreign_share_of_grants",
+            "type": "number",
+            "description": "foreign_grants as a percentage of total_grants. Calculated by DataHub."
+          }
+        ]
+      }
+    },
+    {
+      "name": "utility-patents-by-origin",
+      "path": "data/utility-patents-by-origin.csv",
+      "title": "US utility patent applications and grants, US and foreign inventors, calendar years 1963 to 2020",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year (January to December)."
+          },
+          {
+            "name": "us_utility_applications",
+            "type": "integer",
+            "description": "Utility patent applications from US residents. Blank for 2020."
+          },
+          {
+            "name": "foreign_utility_applications",
+            "type": "integer",
+            "description": "Utility patent applications from residents of other countries. Blank for 2019 (misprinted) and 2020."
+          },
+          {
+            "name": "utility_applications",
+            "type": "integer",
+            "description": "All utility patent applications."
+          },
+          {
+            "name": "us_utility_grants",
+            "type": "integer",
+            "description": "Utility patents granted to US residents."
+          },
+          {
+            "name": "foreign_utility_grants",
+            "type": "integer",
+            "description": "Utility patents granted to residents of other countries."
+          },
+          {
+            "name": "utility_grants",
+            "type": "integer",
+            "description": "All utility patents granted."
+          },
+          {
+            "name": "foreign_share_of_utility_grants",
+            "type": "number",
+            "description": "foreign_utility_grants as a percentage of utility_grants. Calculated by DataHub."
+          },
+          {
+            "name": "reissue_grants",
+            "type": "integer",
+            "description": "Patents reissued with a mistake corrected."
+          },
+          {
+            "name": "total_grants_with_reissues",
+            "type": "integer",
+            "description": "Utility, design, plant and reissue patents granted."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "What is unusual about the year's figures, where anything is."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "patents-granted-since-1790",
+      "title": "The US granted 3 patents in 1790 and 371,000 in the year to September 2026",
+      "description": "Utility, design and plant patents granted each year. The office's calendar-year table stops at 2020; its fiscal years, which end in September and include a few hundred reissued patents, carry on.",
+      "resources": [
+        "grants-and-foreign-share"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "layer": [
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "calculate": "toNumber(datum.grants)",
+                "as": "v"
+              },
+              {
+                "filter": "isValid(datum.v) && datum.v > 0"
+              },
+              {
+                "calculate": "datum.year_type == 'Fiscal year' ? 'Years ending 30 September' : 'Calendar years'",
+                "as": "series"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.8
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "values": [
+                    1800,
+                    1850,
+                    1900,
+                    1950,
+                    2000
+                  ],
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1790,
+                    2046
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Patents granted a year",
+                  "format": "~s",
+                  "tickCount": 5,
+                  "labelExpr": "format(datum.value, ',d')"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    420000
+                  ]
+                }
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Calendar years",
+                    "Years ending 30 September"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "series",
+                  "type": "nominal",
+                  "title": "Counted by"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Patents granted",
+                  "format": ",d"
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "yr": 1790,
+                  "v": 3,
+                  "t": "3 in 1790"
+                }
+              ]
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            },
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 45,
+                  "opacity": 1,
+                  "color": "#111827"
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "fontSize": 12,
+                  "color": "#111827",
+                  "lineBreak": "\n",
+                  "align": "left",
+                  "dx": 6,
+                  "dy": -12
+                },
+                "encoding": {
+                  "text": {
+                    "field": "t"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "yr": 1932,
+                  "v": 56448,
+                  "t": "1932 peak: 56,000,\nnot passed until 1962"
+                }
+              ]
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            },
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 45,
+                  "opacity": 1,
+                  "color": "#111827"
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "fontSize": 12,
+                  "color": "#111827",
+                  "lineBreak": "\n",
+                  "align": "right",
+                  "dx": -6,
+                  "dy": -24
+                },
+                "encoding": {
+                  "text": {
+                    "field": "t"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "yr": 2020,
+                  "v": 399055,
+                  "t": "Record: 399,000 in fiscal 2020"
+                }
+              ]
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            },
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 45,
+                  "opacity": 1,
+                  "color": "#111827"
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "fontSize": 12,
+                  "color": "#111827",
+                  "lineBreak": "\n",
+                  "align": "right",
+                  "dx": -9,
+                  "dy": -11
+                },
+                "encoding": {
+                  "text": {
+                    "field": "t"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "yr": 2026,
+                  "v": 371292,
+                  "t": "371,000"
+                }
+              ]
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            },
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 45,
+                  "opacity": 1,
+                  "color": "#111827"
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "fontSize": 12,
+                  "color": "#111827",
+                  "lineBreak": "\n",
+                  "align": "left",
+                  "dx": 8,
+                  "dy": 4
+                },
+                "encoding": {
+                  "text": {
+                    "field": "t"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "foreign-share-of-us-patents",
+      "title": "Inventors abroad have won most US patents since 2008: 59% in the year to September 2026",
+      "description": "Share of US patents granted to residents of other countries, going by where the first-named inventor lives. Counts start in 1837.",
+      "resources": [
+        "grants-and-foreign-share"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "layer": [
+          {
+            "data": {
+              "values": [
+                {
+                  "v": 50
+                }
+              ]
+            },
+            "mark": {
+              "type": "rule",
+              "strokeDash": [
+                4,
+                4
+              ],
+              "color": "#8b929d",
+              "strokeWidth": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "calculate": "toNumber(datum.foreign_share)",
+                "as": "v"
+              },
+              {
+                "filter": "isValid(datum.v) && datum.v > 0"
+              },
+              {
+                "calculate": "datum.year_type == 'Fiscal year' ? 'Years ending 30 September' : 'Calendar years'",
+                "as": "series"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.8
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "values": [
+                    1840,
+                    1860,
+                    1880,
+                    1900,
+                    1920,
+                    1940,
+                    1960,
+                    1980,
+                    2000,
+                    2020
+                  ],
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1835,
+                    2036
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Share of patents granted (%)",
+                  "format": "d",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    70
+                  ]
+                }
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Calendar years",
+                    "Years ending 30 September"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "series",
+                  "type": "nominal",
+                  "title": "Counted by"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Share going abroad (%)",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "yr": 1963,
+                  "v": 17.4,
+                  "t": "1963: 17%"
+                }
+              ]
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            },
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 45,
+                  "opacity": 1,
+                  "color": "#111827"
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "fontSize": 12,
+                  "color": "#111827",
+                  "lineBreak": "\n",
+                  "align": "left",
+                  "dx": 9,
+                  "dy": 6
+                },
+                "encoding": {
+                  "text": {
+                    "field": "t"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "yr": 2008,
+                  "v": 50.3,
+                  "t": "2008: past half"
+                }
+              ]
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            },
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 45,
+                  "opacity": 1,
+                  "color": "#111827"
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "fontSize": 12,
+                  "color": "#111827",
+                  "lineBreak": "\n",
+                  "align": "right",
+                  "dx": -8,
+                  "dy": -10
+                },
+                "encoding": {
+                  "text": {
+                    "field": "t"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "yr": 2026,
+                  "v": 58.8,
+                  "t": "59%"
+                }
+              ]
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            },
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 45,
+                  "opacity": 1,
+                  "color": "#111827"
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "fontSize": 12,
+                  "color": "#111827",
+                  "lineBreak": "\n",
+                  "align": "left",
+                  "dx": 8,
+                  "dy": 0
+                },
+                "encoding": {
+                  "text": {
+                    "field": "t"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -16,7 +16,7 @@ The US granted 3 patents in 1790 and 371,000 in the year to September 2026. This
 
 ## Caveats
 
-- Calendar years stop at 2020. Fiscal years run from October to September, so the two overlap but do not match.
+- Calendar years stop at 2020. Fiscal years run from October to September, so the two do not match.
 - Application counts start in 1840 for utility patents, 1880 for design patents and 1930 for plant patents. Earlier years are blank.
 - From 1836 to 1842 utility patents include design patents.
 - Applications include requests to re-examine a rejected one: 157,000 of 634,000 utility applications in fiscal 2026, a preliminary count.
